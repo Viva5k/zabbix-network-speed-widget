@@ -1,0 +1,22 @@
+{
+    "manifest_version": 2.0,
+    "id": "network_speed",
+    "type": "widget",
+    "name": "Network Speed",
+    "namespace": "NetworkSpeed",
+    "version": "1.0",
+    "author": "Viva",
+    "actions": {
+        "widget.network_speed.view": {
+            "class": "WidgetView"
+        }
+    },
+    "widget": {
+        "js_class": "WidgetNetworkSpeed",
+        "use_time_selector": true
+    },
+    "assets": {
+        "css": ["widget.css"],
+        "js": ["class.widget.js"]
+    }
+}
