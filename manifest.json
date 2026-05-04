@@ -16,7 +16,11 @@
         "use_time_selector": true
     },
     "assets": {
-        "css": ["widget.css"],
-        "js": ["class.widget.js"]
+        "css": [
+            "widget.css"
+        ],
+        "js": [
+            "class.widget.js"
+        ]
     }
 }

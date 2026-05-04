@@ -1,64 +1,111 @@
 .network-speed-widget {
+    background: #1a1d21;
+    border-radius: 6px;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow: hidden;
+    border: 1px solid #2a2d32;
     display: flex;
     flex-direction: column;
-    height: 100%;
-    width: 100%;
-    gap: 10px;
-    background-color: transparent;
 }
 
 .network-speed-item {
-    flex: 1;
-    position: relative;
-    border: 1px solid var(--border-color, #444);
-    background-color: var(--color-bg-primary, #2b2b2b);
-    border-radius: 4px;
-    overflow: hidden;
+    padding: 10px 14px 0;
     display: flex;
     flex-direction: column;
 }
 
-.ns-header {
+.ns-main-row {
     display: flex;
     justify-content: space-between;
-    padding: 10px 15px;
-    z-index: 2;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.ns-value-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ns-info-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    max-width: 50%;
 }
 
 .ns-title {
-    font-weight: bold;
-    color: var(--font-color, #eee);
+    font-size: 14px;
+    color: #ffffff;
+    font-weight: 600;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
 }
 
 .ns-scale {
-    font-size: 0.85em;
-    color: var(--font-alt-color, #aaa);
-    opacity: 0.7;
-}
-
-.ns-value-container {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 2;
-    padding-bottom: 20px;
+    font-size: 11px;
+    color: #8a8f99;
 }
 
 .ns-value {
-    font-size: 3rem;
-    font-weight: bold;
-    color: var(--font-color, #eee);
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1;
 }
 
+/* Status Colors */
+.status-ok {
+    color: #4caf7d;
+}
+
+.status-warn {
+    color: #e6a817;
+}
+
+.status-crit {
+    color: #e05252;
+}
+
+/* Arrows */
+.ns-trend {
+    font-size: 18px;
+}
+
+/* Badges */
+.badge {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.badge-ok {
+    background: #1d3a28;
+    color: #4caf7d;
+}
+
+.badge-warn {
+    background: #3a2d10;
+    color: #e6a817;
+}
+
+.badge-crit {
+    background: #3a1818;
+    color: #e05252;
+}
+
+/* Graph Area */
 .ns-graph {
-    position: absolute;
-    bottom: 0;
-    left: 0;
+    position: relative;
+    height: 150px;
     width: 100%;
-    height: 60%;
-    z-index: 1;
+    margin-bottom: 15px;
 }
 
 .ns-graph svg {
@@ -68,29 +115,62 @@
 }
 
 .ns-graph-fill {
-    fill: #2980b9;
-    opacity: 0.3;
+    opacity: 0.12;
 }
 
 .ns-graph-line {
     fill: none;
-    stroke: #3498db;
-    stroke-width: 2;
+    stroke-width: 1.5;
 }
 
-.ns-no-data, .ns-no-data-graph {
+/* Divider */
+.ns-divider {
+    border: none;
+    border-top: 1px solid #2a2d32;
+    margin: 5px 0;
+}
+
+/* Legend */
+.ns-legend {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
-    color: var(--font-alt-color, #aaa);
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 8px 14px 10px;
+    background: #222529;
+    border-top: 1px solid #2a2d32;
 }
 
-.ns-trend {
-    font-size: 2rem;
-    margin-left: 10px;
-    font-weight: bold;
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    color: #8a8f99;
 }
-.ns-up { color: #2ecc71; }
-.ns-down { color: #e74c3c; }
-.ns-flat { color: #95a5a6; }
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+}
+
+.ns-no-data,
+.ns-no-data-graph {
+    padding: 20px;
+    text-align: center;
+    color: #8a8f99;
+    font-size: 12px;
+}
+.ns-graph-label {
+    position: absolute;
+    right: 15px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0.7;
+}
+.ns-label-ok { top: 10%; color: #4caf7d; }
+.ns-label-warn { top: 45%; color: #e6a817; }
+.ns-label-crit { top: 80%; color: #e05252; }
